@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — Meridian</title>
+  <meta name="description" content="Every Meridian capability in detail. Inbox, specs, realtime, API, history, security." />
+  <meta property="og:title" content="Features — Meridian" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://meridian.app/features" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      fontFamily: { serif: ['"Instrument Serif"', 'serif'], sans: ['Geist', 'system-ui', 'sans-serif'], mono: ['"Geist Mono"', 'monospace'] },
+      colors: { ink: { DEFAULT: '#f5f4ef' }, accent: { DEFAULT: '#e6b77c', bright: '#f2c78a', deep: '#b8832a' } },
+      letterSpacing: { tightest: '-0.04em', tighter2: '-0.06em' },
+    }}};
+  </script>
+
+  <link rel="stylesheet" href="assets/shared.css" />
+</head>
+
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-[var(--accent)] focus:text-black focus:rounded-md">Skip to content</a>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 border-b border-transparent transition-all" aria-label="Primary">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="Meridian home" data-cursor="hover">
+        <span class="relative h-7 w-7 rounded-full bg-gradient-to-br from-[var(--accent-bright)] to-[var(--accent)] grid place-items-center text-[#1a1408] serif italic text-lg leading-none pt-px">M<span class="absolute inset-0 rounded-full ring-1 ring-[var(--accent)]/40 animate-pulse"></span></span>
+        <span class="font-medium tracking-tight text-[15px]">Meridian</span>
+        <span class="hidden sm:inline-block mono text-[10px] text-[var(--text-subtle)] ml-1 px-1.5 py-0.5 rounded border border-[var(--border)]">v2.4</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1 text-[14px]">
+        <a href="product.html" data-nav="product.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Product</a>
+        <a href="features.html" data-nav="features.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Features</a>
+        <a href="demo.html" data-nav="demo.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Demo</a>
+        <a href="pricing.html" data-nav="pricing.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Pricing</a>
+        <a href="contact.html" data-nav="contact.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" class="hidden sm:grid place-items-center h-9 w-9 rounded-md border border-[var(--border)] hover:bg-[var(--surface-2)] transition-colors" aria-label="Toggle theme" data-cursor="hover">
+          <svg class="h-4 w-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="h-4 w-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a href="contact.html" class="hidden sm:inline-flex items-center text-[14px] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors px-3 py-2" data-cursor="hover">Sign in</a>
+        <a href="pricing.html" class="btn-primary inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-[14px] font-medium" data-cursor="hover">
+          Start free
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============================================================================
+         PAGE HERO
+         ============================================================================ -->
+    <section class="page-hero">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10 relative">
+        <div class="baseline mb-12 reveal"><span>Features</span></div>
+        <div class="grid lg:grid-cols-12 gap-10 items-end">
+          <div class="lg:col-span-8">
+            <h1 class="serif text-[64px] md:text-[96px] lg:text-[128px] leading-[0.92] tracking-tighter2 reveal">
+              Every <span class="italic-serif">capability,</span><br />on its own terms.
+            </h1>
+            <p class="mt-8 max-w-xl text-[17px] text-[var(--text-muted)] leading-relaxed reveal reveal-d2">
+              Six core features. No throwaway extras. Each one built deeply enough that it could have been its own product, but designed so you never need to think about which one you're using.
+            </p>
+          </div>
+          <div class="lg:col-span-4 reveal reveal-d3">
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-3">Jump to</div>
+              <ul class="space-y-2 text-[13px]">
+                <li><a href="#flow" class="text-[var(--text-muted)] hover:text-[var(--accent)]" data-cursor="hover">→ 01 · Flow</a></li>
+                <li><a href="#realtime" class="text-[var(--text-muted)] hover:text-[var(--accent)]" data-cursor="hover">→ 02 · Realtime</a></li>
+                <li><a href="#api" class="text-[var(--text-muted)] hover:text-[var(--accent)]" data-cursor="hover">→ 03 · API</a></li>
+                <li><a href="#history" class="text-[var(--text-muted)] hover:text-[var(--accent)]" data-cursor="hover">→ 04 · History</a></li>
+                <li><a href="#agents" class="text-[var(--text-muted)] hover:text-[var(--accent)]" data-cursor="hover">→ 05 · Agents</a></li>
+                <li><a href="#security" class="text-[var(--text-muted)] hover:text-[var(--accent)]" data-cursor="hover">→ 06 · Security</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         FEATURE 01 · FLOW
+         ============================================================================ -->
+    <section id="flow" class="relative py-32 border-t border-[var(--border)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="mono text-[11px] text-[var(--accent)] uppercase tracking-widest mb-4 reveal">01 · Flow</div>
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5">
+            <h2 class="serif text-[48px] md:text-[64px] leading-[1] tracking-tighter2 mb-6 reveal">A single surface for everything <span class="italic-serif">in motion.</span></h2>
+            <p class="text-[17px] text-[var(--text-muted)] leading-relaxed mb-6 reveal reveal-d1">
+              The cost of a context switch isn't five minutes of clicking. It's the loss of the thread. Meridian collapses your inbox, roadmap, specs, and work in flight into one keystroke.
+            </p>
+            <p class="text-[15px] text-[var(--text-muted)] leading-relaxed mb-8 reveal reveal-d2">
+              <kbd class="mono text-[11px] px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)]">⌘ K</kbd> opens a search palette indexed across the entire workspace — including the things in your head you started writing yesterday and didn't finish.
+            </p>
+            <div class="grid grid-cols-2 gap-4 reveal reveal-d3">
+              <div class="card p-5"><div class="serif text-[36px] leading-none">−42<span class="text-[var(--accent)]">%</span></div><div class="text-[12px] text-[var(--text-muted)] mt-2">tab switches per day, on average.</div></div>
+              <div class="card p-5"><div class="serif text-[36px] leading-none">11<span class="text-[var(--accent)]">→1</span></div><div class="text-[12px] text-[var(--text-muted)] mt-2">tools collapsed into one surface.</div></div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 reveal reveal-d2">
+            <div class="relative gradient-border overflow-hidden shadow-[0_60px_160px_-30px_rgba(0,0,0,.6)]">
+              <div class="flex items-center gap-2 px-4 py-3 border-b border-[var(--border)]">
+                <div class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30"></span><span class="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30"></span><span class="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30"></span></div>
+                <div class="mx-auto mono text-[11px] text-[var(--text-subtle)]">workspace · the flow</div>
+              </div>
+              <div class="grid grid-cols-12 min-h-[440px]">
+                <aside class="col-span-3 border-r border-[var(--border)] p-4 bg-[var(--surface-2)]/40">
+                  <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-3">Workspace</div>
+                  <div class="space-y-1.5 text-[12px]">
+                    <div class="flex items-center gap-2 px-2 py-1.5 rounded bg-[var(--accent-glow)] text-[var(--text)]"><span class="text-[var(--accent)]">›</span> Inbox <span class="ml-auto mono text-[10px] text-[var(--accent)]">12</span></div>
+                    <div class="flex items-center gap-2 px-2 py-1.5 text-[var(--text-muted)]"><span>›</span> Roadmap</div>
+                    <div class="flex items-center gap-2 px-2 py-1.5 text-[var(--text-muted)]"><span>›</span> Specs</div>
+                    <div class="flex items-center gap-2 px-2 py-1.5 text-[var(--text-muted)]"><span>›</span> Drafts</div>
+                  </div>
+                </aside>
+                <main class="col-span-9 p-6">
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="serif text-[26px]">Inbox</div>
+                    <div class="text-[11px] mono text-[var(--text-subtle)]">12 unread</div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="flex items-start gap-3 p-3 rounded-lg bg-[var(--accent-glow)] border-l-2 border-[var(--accent)]">
+                      <div class="h-7 w-7 rounded-full bg-gradient-to-br from-rose-300 to-rose-600"></div>
+                      <div class="flex-1"><div class="text-[13px] text-[var(--text)]">Anja requested review on MER-142</div></div>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-lg"><div class="h-7 w-7 rounded-full bg-gradient-to-br from-emerald-300 to-emerald-600"></div><div class="flex-1"><div class="text-[13px] text-[var(--text-muted)]">Ari merged PR #2841</div></div></div>
+                    <div class="flex items-start gap-3 p-3 rounded-lg"><div class="h-7 w-7 rounded-full bg-[var(--accent-glow)] border border-[var(--accent)]/40 grid place-items-center text-[var(--accent)] text-xs">⊙</div><div class="flex-1"><div class="text-[13px] text-[var(--text-muted)]">Agent drafted release notes</div></div></div>
+                  </div>
+                </main>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         FEATURE 02 · REALTIME
+         ============================================================================ -->
+    <section id="realtime" class="relative py-32 border-t border-[var(--border)] bg-[var(--bg-2)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="mono text-[11px] text-[var(--accent)] uppercase tracking-widest mb-4 reveal">02 · Realtime</div>
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-7 order-2 lg:order-1 reveal reveal-d1">
+            <div class="relative gradient-border p-8 shadow-[0_60px_160px_-30px_rgba(0,0,0,.6)]">
+              <div class="relative h-[440px] bg-[var(--surface-2)]/30 rounded-xl border border-[var(--border)] overflow-hidden">
+                <div class="absolute inset-0 p-8">
+                  <div class="text-[12px] mono text-[var(--text-subtle)] mb-3">spec / inbox-priority.md · §2.4</div>
+                  <div class="space-y-3 text-[14px] text-[var(--text-muted)] leading-relaxed">
+                    <p>The unified inbox surfaces every signal across the workspace, but the bucketing logic for priority needs to account for source weight, not just recency.</p>
+                    <p>We <span class="bg-[var(--accent-glow)] border-b border-[var(--accent)]">should weight reviewer requests above mentions</span>, since the former carries an explicit ask.</p>
+                  </div>
+                </div>
+                <div class="absolute" style="top: 32%; left: 38%;"><svg class="h-5 w-5 text-rose-400" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3l3 18 4-7 7-2z"/></svg><div class="ml-4 mt-1 px-2 py-0.5 rounded bg-rose-500 text-white text-[10px] mono whitespace-nowrap">Anja</div></div>
+                <div class="absolute" style="top: 56%; left: 22%;"><svg class="h-5 w-5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3l3 18 4-7 7-2z"/></svg><div class="ml-4 mt-1 px-2 py-0.5 rounded bg-emerald-500 text-white text-[10px] mono whitespace-nowrap">Ari</div></div>
+                <div class="absolute" style="top: 68%; left: 60%;"><svg class="h-5 w-5 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3l3 18 4-7 7-2z"/></svg><div class="ml-4 mt-1 px-2 py-0.5 rounded bg-sky-500 text-white text-[10px] mono whitespace-nowrap">Marcus</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 order-1 lg:order-2">
+            <h2 class="serif text-[48px] md:text-[64px] leading-[1] tracking-tighter2 mb-6 reveal">Cursors that <span class="italic-serif">survive</span> disconnects.</h2>
+            <p class="text-[17px] text-[var(--text-muted)] leading-relaxed mb-8 reveal reveal-d1">
+              Built on a CRDT, not a hope. Every keystroke is a small commit. Every offline edit is reconciled the moment you're back. There are no merge conflicts. There never were.
+            </p>
+            <div class="card p-6 reveal reveal-d2">
+              <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-3">Right now</div>
+              <div class="flex -space-x-2 mb-4">
+                <div class="h-9 w-9 rounded-full bg-gradient-to-br from-rose-300 to-rose-600 ring-2 ring-[var(--surface)]"></div>
+                <div class="h-9 w-9 rounded-full bg-gradient-to-br from-emerald-300 to-emerald-600 ring-2 ring-[var(--surface)]"></div>
+                <div class="h-9 w-9 rounded-full bg-gradient-to-br from-sky-300 to-sky-600 ring-2 ring-[var(--surface)]"></div>
+                <div class="h-9 w-9 rounded-full bg-gradient-to-br from-amber-300 to-amber-600 ring-2 ring-[var(--surface)]"></div>
+              </div>
+              <div class="text-[13px] text-[var(--text-muted)]">4 collaborators editing this spec live.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         FEATURE 03 · API
+         ============================================================================ -->
+    <section id="api" class="relative py-32 border-t border-[var(--border)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="mono text-[11px] text-[var(--accent)] uppercase tracking-widest mb-4 reveal">03 · API</div>
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5">
+            <h2 class="serif text-[48px] md:text-[64px] leading-[1] tracking-tighter2 mb-6 reveal">Everything in the UI is a <span class="italic-serif">primitive</span> in the API.</h2>
+            <p class="text-[17px] text-[var(--text-muted)] leading-relaxed mb-8 reveal reveal-d1">
+              We didn't build a dashboard with an API bolted on. We built an API and used it to render the dashboard. Anything you can click, you can script.
+            </p>
+            <div class="space-y-3 mb-8 reveal reveal-d2">
+              <div class="flex items-center gap-3 text-[14px] text-[var(--text-muted)]"><span class="text-[var(--accent)]">→</span> REST + GraphQL + WebSocket</div>
+              <div class="flex items-center gap-3 text-[14px] text-[var(--text-muted)]"><span class="text-[var(--accent)]">→</span> First-party SDKs in TypeScript, Python, Go</div>
+              <div class="flex items-center gap-3 text-[14px] text-[var(--text-muted)]"><span class="text-[var(--accent)]">→</span> Webhooks for every event in the work graph</div>
+              <div class="flex items-center gap-3 text-[14px] text-[var(--text-muted)]"><span class="text-[var(--accent)]">→</span> 24-month deprecation windows</div>
+            </div>
+            <a href="contact.html" class="btn-primary inline-flex items-center gap-2 rounded-md px-5 py-3 text-[14px] font-medium reveal reveal-d3" data-cursor="hover">Read the API docs →</a>
+          </div>
+          <div class="lg:col-span-7 reveal reveal-d2">
+            <div class="relative gradient-border overflow-hidden shadow-[0_60px_160px_-30px_rgba(0,0,0,.6)]">
+              <div class="flex items-center gap-2 px-4 py-3 border-b border-[var(--border)] bg-[var(--surface-2)]">
+                <div class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30"></span><span class="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30"></span><span class="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30"></span></div>
+                <div class="ml-3 flex gap-1 text-[10px] mono">
+                  <span class="px-2 py-1 rounded bg-[var(--surface)] text-[var(--text)] border border-[var(--border)]">specs.create.ts</span>
+                  <span class="px-2 py-1 rounded text-[var(--text-muted)]">work.update.ts</span>
+                </div>
+              </div>
+              <div class="p-6 mono text-[12px] leading-relaxed bg-black/30">
+<pre class="text-[var(--text-muted)]"><span class="text-[var(--text-subtle)]">// Create a spec linked to live work</span>
+<span class="text-[var(--accent)]">import</span> { meridian } <span class="text-[var(--accent)]">from</span> <span class="text-emerald-400">'@meridian/sdk'</span>;
+
+<span class="text-[var(--accent)]">const</span> spec = <span class="text-[var(--accent)]">await</span> meridian.specs.<span class="text-sky-300">create</span>({
+  title: <span class="text-emerald-400">'Inbox priority bucketing'</span>,
+  refs: [<span class="text-emerald-400">'MER-142'</span>, <span class="text-emerald-400">'PR #2841'</span>],
+  authors: [<span class="text-emerald-400">'@anja'</span>, <span class="text-emerald-400">'@ari'</span>],
+});
+
+<span class="text-[var(--text-subtle)]">// Subscribe to live changes</span>
+meridian.specs.<span class="text-sky-300">subscribe</span>(spec.id, (event) =&gt; {
+  <span class="text-[var(--accent)]">if</span> (event.type === <span class="text-emerald-400">'reference.updated'</span>) {
+    notifyChannel(<span class="text-emerald-400">'#design-review'</span>, event);
+  }
+});</pre>
+              </div>
+              <div class="px-4 py-3 border-t border-[var(--border)] flex items-center justify-between text-[10px] mono text-[var(--text-subtle)]">
+                <span>200 OK · 47ms</span>
+                <span class="text-emerald-400">● connected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         FEATURE 04 · HISTORY
+         ============================================================================ -->
+    <section id="history" class="relative py-32 border-t border-[var(--border)] bg-[var(--bg-2)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="mono text-[11px] text-[var(--accent)] uppercase tracking-widest mb-4 reveal">04 · History</div>
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5">
+            <h2 class="serif text-[48px] md:text-[64px] leading-[1] tracking-tighter2 mb-6 reveal">Rewind the workspace to <span class="italic-serif">any moment.</span></h2>
+            <p class="text-[17px] text-[var(--text-muted)] leading-relaxed mb-8 reveal reveal-d1">
+              Every change, everywhere, forever. Drag the time-travel slider and watch the workspace move backwards. Branch from any point. Restore selectively. Audit anything.
+            </p>
+            <div class="card p-6 reveal reveal-d2">
+              <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-3">Stored</div>
+              <div class="serif text-[64px] leading-none">∞</div>
+              <div class="text-[13px] text-[var(--text-muted)] mt-2">Full history retained for the lifetime of the workspace.</div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-4 reveal reveal-d1">
+            <div class="card p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider">Timeline · Q2 planning doc</div>
+                <div class="mono text-[11px] text-[var(--accent)]">2026-04-08 · 14:32</div>
+              </div>
+              <div class="relative h-2 bg-[var(--surface-2)] rounded-full mb-6">
+                <div class="absolute top-0 left-0 bottom-0 w-[68%] bg-gradient-to-r from-[var(--accent-bright)] to-[var(--accent)] rounded-full"></div>
+                <div class="absolute top-1/2 left-[68%] -translate-x-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-[var(--accent)] shadow-[0_0_0_6px_var(--accent-glow)]"></div>
+              </div>
+              <div class="grid grid-cols-4 gap-2 text-[10px] mono text-[var(--text-subtle)]">
+                <div>Mar 24</div><div>Mar 31</div><div>Apr 7</div><div class="text-right text-[var(--accent)]">Now</div>
+              </div>
+            </div>
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-4">Recent changes</div>
+              <div class="space-y-3 text-[12px]">
+                <div class="flex items-start gap-3 pb-3 border-b border-[var(--border)]">
+                  <div class="h-6 w-6 rounded-full bg-gradient-to-br from-rose-300 to-rose-600 flex-shrink-0"></div>
+                  <div class="flex-1"><div class="text-[var(--text)]">Anja restructured §2 priority logic</div><div class="mono text-[10px] text-[var(--text-subtle)] mt-0.5">14:32 · −12 +47 lines</div></div>
+                  <button class="text-[11px] text-[var(--accent)] hover:underline">restore</button>
+                </div>
+                <div class="flex items-start gap-3 pb-3 border-b border-[var(--border)]">
+                  <div class="h-6 w-6 rounded-full bg-gradient-to-br from-emerald-300 to-emerald-600 flex-shrink-0"></div>
+                  <div class="flex-1"><div class="text-[var(--text)]">Ari added reference to PR #2841</div><div class="mono text-[10px] text-[var(--text-subtle)] mt-0.5">14:31 · +1 ref</div></div>
+                  <button class="text-[11px] text-[var(--accent)] hover:underline">restore</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         FEATURE 05 · AGENTS
+         ============================================================================ -->
+    <section id="agents" class="relative py-32 border-t border-[var(--border)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="mono text-[11px] text-[var(--accent)] uppercase tracking-widest mb-4 reveal">05 · Agents</div>
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5">
+            <h2 class="serif text-[48px] md:text-[64px] leading-[1] tracking-tighter2 mb-6 reveal">Agents that <span class="italic-serif">help,</span> never hover.</h2>
+            <p class="text-[17px] text-[var(--text-muted)] leading-relaxed mb-8 reveal reveal-d1">
+              Small, specific helpers that draft, triage, and follow up. Opt-in. Auditable. They never auto-merge.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 reveal reveal-d2">
+            <div class="card p-5">
+              <div class="flex items-start gap-3 mb-3">
+                <div class="h-10 w-10 rounded-xl bg-[var(--accent-glow)] border border-[var(--accent)]/30 grid place-items-center text-[var(--accent)]">◆</div>
+                <div class="flex-1"><div class="text-[14px] text-[var(--text)]">Release notes drafter</div><div class="text-[11px] text-[var(--text-subtle)] mono mt-0.5">last run · 1h ago</div></div>
+              </div>
+              <p class="text-[12px] text-[var(--text-muted)] leading-relaxed">Drafts release notes from merged PRs. Always submitted as a draft for review.</p>
+            </div>
+            <div class="card p-5">
+              <div class="flex items-start gap-3 mb-3">
+                <div class="h-10 w-10 rounded-xl bg-[var(--accent-glow)] border border-[var(--accent)]/30 grid place-items-center text-[var(--accent)]">◆</div>
+                <div class="flex-1"><div class="text-[14px] text-[var(--text)]">Triage assistant</div><div class="text-[11px] text-[var(--text-subtle)] mono mt-0.5">last run · 4m ago</div></div>
+              </div>
+              <p class="text-[12px] text-[var(--text-muted)] leading-relaxed">Watches inbound signals and applies your rules. Suggestions only.</p>
+            </div>
+            <div class="card p-5">
+              <div class="flex items-start gap-3 mb-3">
+                <div class="h-10 w-10 rounded-xl bg-[var(--accent-glow)] border border-[var(--accent)]/30 grid place-items-center text-[var(--accent)]">◆</div>
+                <div class="flex-1"><div class="text-[14px] text-[var(--text)]">Stale review nudger</div><div class="text-[11px] text-[var(--text-subtle)] mono mt-0.5">last run · 2h ago</div></div>
+              </div>
+              <p class="text-[12px] text-[var(--text-muted)] leading-relaxed">Follows up on reviews stalled more than 48 hours.</p>
+            </div>
+            <div class="card p-5 border-dashed">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="h-10 w-10 rounded-xl border border-dashed border-[var(--border-strong)] grid place-items-center text-[var(--text-subtle)]">+</div>
+                <div class="text-[14px] text-[var(--text-muted)]">Build your own</div>
+              </div>
+              <p class="text-[12px] text-[var(--text-subtle)]">Use the SDK or describe one in plain language.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         FEATURE 06 · SECURITY
+         ============================================================================ -->
+    <section id="security" class="relative py-32 border-t border-[var(--border)] bg-[var(--bg-2)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="mono text-[11px] text-[var(--accent)] uppercase tracking-widest mb-4 reveal">06 · Security</div>
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5">
+            <h2 class="serif text-[48px] md:text-[64px] leading-[1] tracking-tighter2 mb-6 reveal">Enterprise-ready,<br /><span class="italic-serif">day one.</span></h2>
+            <p class="text-[17px] text-[var(--text-muted)] leading-relaxed mb-8 reveal reveal-d1">
+              Built from the ground up for the org chart you actually have, not the one a procurement form imagines.
+            </p>
+            <a href="contact.html" class="btn-primary inline-flex items-center gap-2 rounded-md px-5 py-3 text-[14px] font-medium reveal reveal-d2" data-cursor="hover">Request a security review →</a>
+          </div>
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 reveal reveal-d1">
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">Compliance</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-full border border-[var(--border)] mono text-[11px]">SOC 2 II</span>
+                <span class="px-3 py-1.5 rounded-full border border-[var(--border)] mono text-[11px]">ISO 27001</span>
+                <span class="px-3 py-1.5 rounded-full border border-[var(--border)] mono text-[11px]">GDPR</span>
+                <span class="px-3 py-1.5 rounded-full border border-[var(--border)] mono text-[11px]">HIPAA</span>
+              </div>
+            </div>
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">Identity</div>
+              <ul class="space-y-2 text-[13px] text-[var(--text-muted)]">
+                <li class="flex gap-3"><span class="text-[var(--accent)]">✓</span> SAML 2.0 SSO</li>
+                <li class="flex gap-3"><span class="text-[var(--accent)]">✓</span> SCIM 2.0 provisioning</li>
+                <li class="flex gap-3"><span class="text-[var(--accent)]">✓</span> Custom roles</li>
+              </ul>
+            </div>
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">Data residency</div>
+              <ul class="space-y-2 text-[13px] text-[var(--text-muted)]">
+                <li class="flex gap-3"><span class="text-[var(--accent)]">✓</span> US, EU, APAC regions</li>
+                <li class="flex gap-3"><span class="text-[var(--accent)]">✓</span> Customer-managed keys</li>
+                <li class="flex gap-3"><span class="text-[var(--accent)]">✓</span> Self-host on your cloud</li>
+              </ul>
+            </div>
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">Reliability</div>
+              <div class="flex items-baseline gap-3 mb-2">
+                <span class="serif text-[48px] leading-none">99.99<span class="text-[var(--accent)]">%</span></span>
+                <span class="text-[12px] text-[var(--text-muted)]">SLA</span>
+              </div>
+              <div class="text-[12px] text-[var(--text-subtle)]">12 regions · sub-second failover</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         CTA
+         ============================================================================ -->
+    <section class="relative py-32 border-t border-[var(--border)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10 text-center">
+        <h2 class="serif text-[48px] md:text-[72px] leading-tight tracking-tighter2 reveal">Try every feature in <span class="italic-serif">two minutes.</span></h2>
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 reveal reveal-d1">
+          <a href="demo.html" class="btn-primary inline-flex items-center gap-2 rounded-md px-7 py-4 text-[15px] font-medium" data-cursor="hover">Open the live demo<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+          <a href="pricing.html" class="btn-ghost inline-flex items-center gap-2 rounded-md px-7 py-4 text-[15px] font-medium" data-cursor="hover">See pricing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative border-t border-[var(--border)] pt-24 pb-12 overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4">
+          <a href="index.html" class="flex items-center gap-2.5 mb-4" data-cursor="hover">
+            <span class="h-7 w-7 rounded-full bg-gradient-to-br from-[var(--accent-bright)] to-[var(--accent)] grid place-items-center text-[#1a1408] serif italic text-lg leading-none pt-px">M</span>
+            <span class="font-medium tracking-tight text-[15px]">Meridian</span>
+          </a>
+          <p class="text-[13px] text-[var(--text-muted)] leading-relaxed max-w-xs">The operating system for focused teams.</p>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest mb-4">Product</div>
+          <ul class="space-y-2 text-[13px] text-[var(--text-muted)]">
+            <li><a href="product.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Overview</a></li>
+            <li><a href="features.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Features</a></li>
+            <li><a href="demo.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Live demo</a></li>
+            <li><a href="pricing.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest mb-4">Company</div>
+          <ul class="space-y-2 text-[13px] text-[var(--text-muted)]">
+            <li><a href="contact.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-16 pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] mono text-[var(--text-subtle)]">
+        <span>© <span id="year">2026</span> Meridian Labs</span>
+        <span>v2.4</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="overlay-root" class="overlay-root" aria-hidden="true">
+    <div class="overlay-backdrop" data-close></div>
+    <aside class="overlay-panel" data-overlay-id="palette" data-overlay-type="spotlight" role="dialog" aria-modal="true">
+      <div class="px-5 pt-5 pb-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-3">
+          <svg class="h-5 w-5 text-[var(--text-subtle)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.65 5.65a7.5 7.5 0 0011 11z"/></svg>
+          <input id="palette-input" type="text" placeholder="Search anything · jump to anywhere…" class="flex-1 bg-transparent text-[16px] text-[var(--text)] outline-none placeholder:text-[var(--text-subtle)]" />
+          <kbd class="mono text-[10px] px-2 py-1 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-subtle)]">esc</kbd>
+        </div>
+      </div>
+      <div class="max-h-[420px] overflow-y-auto p-2" id="palette-results">
+        <div class="px-3 pt-3 pb-1 mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider">Pages</div>
+        <a href="index.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Home"><span>⌂</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Home</div></div></a>
+        <a href="product.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Product"><span>📐</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Product overview</div></div></a>
+        <a href="demo.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Demo"><span>▶</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Live demo</div></div></a>
+        <a href="pricing.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Pricing"><span>$</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Pricing</div></div></a>
+        <a href="contact.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Contact"><span>✉</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Contact</div></div></a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live demo — Meridian</title>
+  <meta name="description" content="Click through a working demo of the four core views — list, board, timeline, graph." />
+  <meta property="og:title" content="Live demo — Meridian" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://meridian.app/demo" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      fontFamily: { serif: ['"Instrument Serif"', 'serif'], sans: ['Geist', 'system-ui', 'sans-serif'], mono: ['"Geist Mono"', 'monospace'] },
+      colors: { ink: { DEFAULT: '#f5f4ef' }, accent: { DEFAULT: '#e6b77c', bright: '#f2c78a', deep: '#b8832a' } },
+      letterSpacing: { tightest: '-0.04em', tighter2: '-0.06em' },
+    }}};
+  </script>
+
+  <link rel="stylesheet" href="assets/shared.css" />
+</head>
+
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-[var(--accent)] focus:text-black focus:rounded-md">Skip to content</a>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 border-b border-transparent transition-all" aria-label="Primary">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="Meridian home" data-cursor="hover">
+        <span class="relative h-7 w-7 rounded-full bg-gradient-to-br from-[var(--accent-bright)] to-[var(--accent)] grid place-items-center text-[#1a1408] serif italic text-lg leading-none pt-px">M<span class="absolute inset-0 rounded-full ring-1 ring-[var(--accent)]/40 animate-pulse"></span></span>
+        <span class="font-medium tracking-tight text-[15px]">Meridian</span>
+        <span class="hidden sm:inline-block mono text-[10px] text-[var(--text-subtle)] ml-1 px-1.5 py-0.5 rounded border border-[var(--border)]">v2.4</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1 text-[14px]">
+        <a href="product.html" data-nav="product.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Product</a>
+        <a href="features.html" data-nav="features.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Features</a>
+        <a href="demo.html" data-nav="demo.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Demo</a>
+        <a href="pricing.html" data-nav="pricing.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Pricing</a>
+        <a href="contact.html" data-nav="contact.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" class="hidden sm:grid place-items-center h-9 w-9 rounded-md border border-[var(--border)] hover:bg-[var(--surface-2)] transition-colors" aria-label="Toggle theme" data-cursor="hover">
+          <svg class="h-4 w-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="h-4 w-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a href="contact.html" class="hidden sm:inline-flex items-center text-[14px] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors px-3 py-2" data-cursor="hover">Sign in</a>
+        <a href="pricing.html" class="btn-primary inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-[14px] font-medium" data-cursor="hover">
+          Start free
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10 relative">
+        <div class="baseline mb-12 reveal"><span>Live demo</span></div>
+        <div class="grid lg:grid-cols-12 gap-10 items-end">
+          <div class="lg:col-span-8">
+            <h1 class="serif text-[64px] md:text-[96px] lg:text-[128px] leading-[0.92] tracking-tighter2 reveal">
+              Pick a view.<br />Watch it <span class="italic-serif">become</span><br />the workspace.
+            </h1>
+            <p class="mt-8 max-w-xl text-[17px] text-[var(--text-muted)] leading-relaxed reveal reveal-d2">
+              Click any mode on the left. The right panel rebuilds itself in place — no page jump, no reload. The same data, four ways of seeing it. Use ⌘1 — ⌘4 to switch with the keyboard.
+            </p>
+          </div>
+          <div class="lg:col-span-4 reveal reveal-d3">
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-3">No signup required</div>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed mb-4">This is a real interactive demo, not a video. Click around, then sign up if you want to see the full thing.</p>
+              <a href="pricing.html" class="text-[13px] text-[var(--accent)] hover:underline" data-cursor="hover">Start your trial →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         INTERACTIVE DEMO
+         ============================================================================ -->
+    <section class="relative py-20 border-t border-[var(--border)]">
+      <div class="absolute inset-0 aurora-warm opacity-20 pointer-events-none"></div>
+      <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 demo-tabs reveal" id="demo-tabs">
+            <button class="demo-tab is-active" data-view="0">
+              <span class="tab-progress"></span>
+              <div class="tab-icon"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+              <div class="flex-1">
+                <div class="serif text-[22px] leading-tight">List view</div>
+                <div class="text-[13px] text-[var(--text-muted)] mt-1 leading-relaxed">Dense, keyboard-first. The way ICs actually triage.</div>
+              </div>
+              <div class="mono text-[10px] text-[var(--text-subtle)] mt-1">⌘ 1</div>
+            </button>
+            <button class="demo-tab" data-view="1">
+              <span class="tab-progress"></span>
+              <div class="tab-icon"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="16" rx="1"/><rect x="11" y="4" width="6" height="10" rx="1"/></svg></div>
+              <div class="flex-1">
+                <div class="serif text-[22px] leading-tight">Board view</div>
+                <div class="text-[13px] text-[var(--text-muted)] mt-1 leading-relaxed">Drag work across columns. Status follows reality.</div>
+              </div>
+              <div class="mono text-[10px] text-[var(--text-subtle)] mt-1">⌘ 2</div>
+            </button>
+            <button class="demo-tab" data-view="2">
+              <span class="tab-progress"></span>
+              <div class="tab-icon"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v16M4 8h16M4 14h12M4 20h8"/></svg></div>
+              <div class="flex-1">
+                <div class="serif text-[22px] leading-tight">Timeline view</div>
+                <div class="text-[13px] text-[var(--text-muted)] mt-1 leading-relaxed">Quarters, dependencies, slip — visible at a glance.</div>
+              </div>
+              <div class="mono text-[10px] text-[var(--text-subtle)] mt-1">⌘ 3</div>
+            </button>
+            <button class="demo-tab" data-view="3">
+              <span class="tab-progress"></span>
+              <div class="tab-icon"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path stroke-linecap="round" d="M7 7l4 9M17 7l-4 9"/></svg></div>
+              <div class="flex-1">
+                <div class="serif text-[22px] leading-tight">Graph view</div>
+                <div class="text-[13px] text-[var(--text-muted)] mt-1 leading-relaxed">The work graph itself. Every link is live.</div>
+              </div>
+              <div class="mono text-[10px] text-[var(--text-subtle)] mt-1">⌘ 4</div>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 relative reveal reveal-d1">
+            <div class="absolute -inset-8 bg-[var(--accent-glow)] blur-3xl opacity-50 pointer-events-none"></div>
+            <div class="relative gradient-border overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)]">
+              <div class="flex items-center gap-2 px-4 py-3 border-b border-[var(--border)]">
+                <div class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30"></span><span class="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30"></span><span class="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30"></span></div>
+                <div class="mx-auto mono text-[11px] text-[var(--text-subtle)]" id="demo-title">workspace · Q2 / list</div>
+                <div class="flex items-center gap-1.5 text-[10px] text-[var(--text-subtle)] mono">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>live
+                </div>
+              </div>
+
+              <div class="demo-stage p-6">
+                <div class="demo-view is-active" data-view="0">
+                  <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-3">Q2 · 5 initiatives</div>
+                  <div class="space-y-1">
+                    <div class="row flex items-center gap-3 px-3 py-3 rounded-lg bg-[var(--accent-glow)] border-l-2 border-[var(--accent)]">
+                      <div class="h-2 w-2 rounded-full bg-[var(--accent)]"></div>
+                      <span class="text-[14px] text-[var(--text)] flex-1">Unified inbox</span>
+                      <span class="mono text-[11px] text-[var(--text-subtle)]">@ari</span>
+                      <span class="mono text-[11px] text-[var(--accent)]">68%</span>
+                    </div>
+                    <div class="row flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[var(--surface-2)] transition-colors">
+                      <div class="h-2 w-2 rounded-full bg-emerald-400"></div>
+                      <span class="text-[14px] text-[var(--text-muted)] flex-1 line-through">Realtime collaboration v2</span>
+                      <span class="mono text-[11px] text-[var(--text-subtle)]">@anja</span>
+                      <span class="mono text-[11px] text-emerald-400">done</span>
+                    </div>
+                    <div class="row flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[var(--surface-2)] transition-colors">
+                      <div class="h-2 w-2 rounded-full bg-sky-400"></div>
+                      <span class="text-[14px] text-[var(--text)] flex-1">Time-travel audit</span>
+                      <span class="mono text-[11px] text-[var(--text-subtle)]">@marcus</span>
+                      <span class="mono text-[11px] text-[var(--text-muted)]">22%</span>
+                    </div>
+                    <div class="row flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[var(--surface-2)] transition-colors">
+                      <div class="h-2 w-2 rounded-full bg-rose-400"></div>
+                      <span class="text-[14px] text-[var(--text)] flex-1">Agent workflows beta</span>
+                      <span class="mono text-[11px] text-[var(--text-subtle)]">@yara</span>
+                      <span class="mono text-[11px] text-[var(--text-muted)]">5%</span>
+                    </div>
+                    <div class="row flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[var(--surface-2)] transition-colors">
+                      <div class="h-2 w-2 rounded-full bg-[var(--text-subtle)]/40"></div>
+                      <span class="text-[14px] text-[var(--text-muted)] flex-1">SAML / SCIM polish</span>
+                      <span class="mono text-[11px] text-[var(--text-subtle)]">—</span>
+                      <span class="mono text-[11px] text-[var(--text-subtle)]">backlog</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="demo-view" data-view="1">
+                  <div class="grid grid-cols-3 gap-3">
+                    <div class="row">
+                      <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-2">Backlog · 2</div>
+                      <div class="space-y-2">
+                        <div class="p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"><div class="text-[12px] text-[var(--text)]">SAML / SCIM polish</div><div class="mono text-[10px] text-[var(--text-subtle)] mt-1">MER-180</div></div>
+                        <div class="p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"><div class="text-[12px] text-[var(--text)]">Mobile parity</div><div class="mono text-[10px] text-[var(--text-subtle)] mt-1">MER-191</div></div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-wider mb-2">In progress · 2</div>
+                      <div class="space-y-2">
+                        <div class="p-3 rounded-lg bg-[var(--accent-glow)] border border-[var(--accent)]/40"><div class="text-[12px] text-[var(--text)]">Unified inbox</div><div class="mono text-[10px] text-[var(--accent)] mt-1">68% · @ari</div></div>
+                        <div class="p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"><div class="text-[12px] text-[var(--text)]">Time-travel audit</div><div class="mono text-[10px] text-[var(--text-subtle)] mt-1">22% · @marcus</div></div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="mono text-[10px] text-emerald-400 uppercase tracking-wider mb-2">Shipped · 1</div>
+                      <div class="space-y-2">
+                        <div class="p-3 rounded-lg bg-[var(--surface-2)] border border-emerald-400/30"><div class="text-[12px] text-[var(--text-muted)] line-through">Realtime collab v2</div><div class="mono text-[10px] text-emerald-400 mt-1">done · @anja</div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="demo-view" data-view="2">
+                  <div class="flex justify-between mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-4">
+                    <span>Apr</span><span>May</span><span>Jun</span>
+                  </div>
+                  <div class="space-y-3">
+                    <div class="row">
+                      <div class="text-[12px] text-[var(--text-muted)] mb-1.5">Unified inbox</div>
+                      <div class="h-6 rounded-md bg-[var(--surface-2)] relative overflow-hidden"><div class="absolute top-0 bottom-0 left-[5%] right-[35%] bg-gradient-to-r from-[var(--accent-bright)] to-[var(--accent)] rounded-md"></div></div>
+                    </div>
+                    <div class="row">
+                      <div class="text-[12px] text-[var(--text-muted)] mb-1.5">Realtime collab v2</div>
+                      <div class="h-6 rounded-md bg-[var(--surface-2)] relative overflow-hidden"><div class="absolute top-0 bottom-0 left-[2%] right-[68%] bg-emerald-400 rounded-md"></div></div>
+                    </div>
+                    <div class="row">
+                      <div class="text-[12px] text-[var(--text-muted)] mb-1.5">Time-travel audit</div>
+                      <div class="h-6 rounded-md bg-[var(--surface-2)] relative overflow-hidden"><div class="absolute top-0 bottom-0 left-[28%] right-[12%] bg-gradient-to-r from-sky-500 to-sky-400 rounded-md"></div></div>
+                    </div>
+                    <div class="row">
+                      <div class="text-[12px] text-[var(--text-muted)] mb-1.5">Agent workflows beta</div>
+                      <div class="h-6 rounded-md bg-[var(--surface-2)] relative overflow-hidden"><div class="absolute top-0 bottom-0 left-[55%] right-[5%] bg-gradient-to-r from-rose-500 to-rose-400 rounded-md"></div></div>
+                    </div>
+                    <div class="row">
+                      <div class="text-[12px] text-[var(--text-subtle)] mb-1.5">SAML / SCIM</div>
+                      <div class="h-6 rounded-md bg-[var(--surface-2)] relative overflow-hidden"><div class="absolute top-0 bottom-0 left-[78%] right-[8%] bg-[var(--text-subtle)]/40 rounded-md"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="demo-view" data-view="3">
+                  <div class="row mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider mb-4">Work graph · 6 nodes</div>
+                  <div class="row relative h-[340px]">
+                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 340" fill="none">
+                      <line x1="120" y1="80" x2="300" y2="170" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 4"/>
+                      <line x1="480" y1="80" x2="300" y2="170" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 4"/>
+                      <line x1="300" y1="170" x2="160" y2="280" stroke="var(--accent)" stroke-width="1.2"/>
+                      <line x1="300" y1="170" x2="440" y2="280" stroke="var(--accent)" stroke-width="1.2"/>
+                      <line x1="120" y1="80" x2="480" y2="80" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 5"/>
+                    </svg>
+                    <div class="absolute" style="left:60px;top:50px;"><div class="px-3 py-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[11px] text-[var(--text)]">Spec · MER-142</div></div>
+                    <div class="absolute" style="left:420px;top:50px;"><div class="px-3 py-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[11px] text-[var(--text)]">PR #2841</div></div>
+                    <div class="absolute" style="left:230px;top:140px;"><div class="px-4 py-2.5 rounded-lg bg-[var(--accent-glow)] border border-[var(--accent)] text-[12px] text-[var(--text)]">Unified inbox <span class="text-[var(--accent)]">68%</span></div></div>
+                    <div class="absolute" style="left:90px;top:250px;"><div class="px-3 py-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[11px] text-[var(--text-muted)]">@ari</div></div>
+                    <div class="absolute" style="left:380px;top:250px;"><div class="px-3 py-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[11px] text-[var(--text-muted)]">design-doc/v3</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between px-4 py-3 border-t border-[var(--border)] mono text-[10px] text-[var(--text-subtle)]">
+                <span>same data · four lenses</span>
+                <span>view <span id="demo-counter">1</span> / 4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         WHAT YOU'RE LOOKING AT
+         ============================================================================ -->
+    <section class="relative py-32 border-t border-[var(--border)] bg-[var(--bg-2)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="baseline mb-12"><span>How it works</span></div>
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-4 reveal">
+            <h2 class="serif text-[44px] leading-[1] tracking-tighter2 mb-6">What you're looking at.</h2>
+          </div>
+          <div class="lg:col-span-8 grid sm:grid-cols-2 gap-4 reveal reveal-d1">
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">01</div>
+              <div class="serif text-[22px] mb-3">Same data, four lenses.</div>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed">All four views render the exact same five initiatives. Switching never reloads — the workspace stays mounted, only the layout transforms.</p>
+            </div>
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">02</div>
+              <div class="serif text-[22px] mb-3">Keyboard first.</div>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed">Press <kbd class="mono text-[10px] px-1 rounded bg-[var(--surface-2)] border border-[var(--border)]">⌘1</kbd> to <kbd class="mono text-[10px] px-1 rounded bg-[var(--surface-2)] border border-[var(--border)]">⌘4</kbd> to switch views without reaching for the mouse.</p>
+            </div>
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">03</div>
+              <div class="serif text-[22px] mb-3">Animated transitions.</div>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed">Each row in the new view staggers in. Premium feel, no jank — driven by CSS transitions, not heavy libraries.</p>
+            </div>
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">04</div>
+              <div class="serif text-[22px] mb-3">Reduced-motion safe.</div>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed">If you have <code class="mono text-[11px]">prefers-reduced-motion</code> set, the animations disable automatically.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="relative py-32 border-t border-[var(--border)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10 text-center">
+        <h2 class="serif text-[48px] md:text-[72px] leading-tight tracking-tighter2 reveal">Want to use it for real?</h2>
+        <p class="mt-4 text-[15px] text-[var(--text-muted)] reveal reveal-d1">Start the 14-day Team trial — no credit card.</p>
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 reveal reveal-d2">
+          <a href="pricing.html" class="btn-primary inline-flex items-center gap-2 rounded-md px-7 py-4 text-[15px] font-medium" data-cursor="hover">Start free trial<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+          <a href="contact.html" class="btn-ghost inline-flex items-center gap-2 rounded-md px-7 py-4 text-[15px] font-medium" data-cursor="hover">Book a guided tour</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative border-t border-[var(--border)] pt-24 pb-12 overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4">
+          <a href="index.html" class="flex items-center gap-2.5 mb-4" data-cursor="hover">
+            <span class="h-7 w-7 rounded-full bg-gradient-to-br from-[var(--accent-bright)] to-[var(--accent)] grid place-items-center text-[#1a1408] serif italic text-lg leading-none pt-px">M</span>
+            <span class="font-medium tracking-tight text-[15px]">Meridian</span>
+          </a>
+          <p class="text-[13px] text-[var(--text-muted)] leading-relaxed max-w-xs">The operating system for focused teams.</p>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest mb-4">Product</div>
+          <ul class="space-y-2 text-[13px] text-[var(--text-muted)]">
+            <li><a href="product.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Overview</a></li>
+            <li><a href="features.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Features</a></li>
+            <li><a href="demo.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Live demo</a></li>
+            <li><a href="pricing.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest mb-4">Company</div>
+          <ul class="space-y-2 text-[13px] text-[var(--text-muted)]">
+            <li><a href="contact.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-16 pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] mono text-[var(--text-subtle)]">
+        <span>© <span id="year">2026</span> Meridian Labs</span>
+        <span>v2.4</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="overlay-root" class="overlay-root" aria-hidden="true">
+    <div class="overlay-backdrop" data-close></div>
+    <aside class="overlay-panel" data-overlay-id="palette" data-overlay-type="spotlight" role="dialog" aria-modal="true">
+      <div class="px-5 pt-5 pb-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-3">
+          <svg class="h-5 w-5 text-[var(--text-subtle)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.65 5.65a7.5 7.5 0 0011 11z"/></svg>
+          <input id="palette-input" type="text" placeholder="Search anything · jump to anywhere…" class="flex-1 bg-transparent text-[16px] text-[var(--text)] outline-none placeholder:text-[var(--text-subtle)]" />
+          <kbd class="mono text-[10px] px-2 py-1 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-subtle)]">esc</kbd>
+        </div>
+      </div>
+      <div class="max-h-[420px] overflow-y-auto p-2" id="palette-results">
+        <div class="px-3 pt-3 pb-1 mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider">Pages</div>
+        <a href="index.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Home"><span>⌂</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Home</div></div></a>
+        <a href="product.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Product"><span>📐</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Product</div></div></a>
+        <a href="features.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Features"><span>✦</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Features</div></div></a>
+        <a href="pricing.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Pricing"><span>$</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Pricing</div></div></a>
+        <a href="contact.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Contact"><span>✉</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Contact</div></div></a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/shared.js"></script>
+</body>
+</html>

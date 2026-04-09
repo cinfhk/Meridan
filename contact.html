@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Meridian</title>
+  <meta name="description" content="Talk to a human. No bots on this form. Replies usually within a couple of hours." />
+  <meta property="og:title" content="Contact — Meridian" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://meridian.app/contact" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      fontFamily: { serif: ['"Instrument Serif"', 'serif'], sans: ['Geist', 'system-ui', 'sans-serif'], mono: ['"Geist Mono"', 'monospace'] },
+      colors: { ink: { DEFAULT: '#f5f4ef' }, accent: { DEFAULT: '#e6b77c', bright: '#f2c78a', deep: '#b8832a' } },
+      letterSpacing: { tightest: '-0.04em', tighter2: '-0.06em' },
+    }}};
+  </script>
+
+  <link rel="stylesheet" href="assets/shared.css" />
+</head>
+
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-[var(--accent)] focus:text-black focus:rounded-md">Skip to content</a>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 border-b border-transparent transition-all" aria-label="Primary">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="Meridian home" data-cursor="hover">
+        <span class="relative h-7 w-7 rounded-full bg-gradient-to-br from-[var(--accent-bright)] to-[var(--accent)] grid place-items-center text-[#1a1408] serif italic text-lg leading-none pt-px">M<span class="absolute inset-0 rounded-full ring-1 ring-[var(--accent)]/40 animate-pulse"></span></span>
+        <span class="font-medium tracking-tight text-[15px]">Meridian</span>
+        <span class="hidden sm:inline-block mono text-[10px] text-[var(--text-subtle)] ml-1 px-1.5 py-0.5 rounded border border-[var(--border)]">v2.4</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1 text-[14px]">
+        <a href="product.html" data-nav="product.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Product</a>
+        <a href="features.html" data-nav="features.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Features</a>
+        <a href="demo.html" data-nav="demo.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Demo</a>
+        <a href="pricing.html" data-nav="pricing.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Pricing</a>
+        <a href="contact.html" data-nav="contact.html" class="px-3 py-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all" data-cursor="hover">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" class="hidden sm:grid place-items-center h-9 w-9 rounded-md border border-[var(--border)] hover:bg-[var(--surface-2)] transition-colors" aria-label="Toggle theme" data-cursor="hover">
+          <svg class="h-4 w-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="h-4 w-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a href="contact.html" class="hidden sm:inline-flex items-center text-[14px] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors px-3 py-2" data-cursor="hover">Sign in</a>
+        <a href="pricing.html" class="btn-primary inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-[14px] font-medium" data-cursor="hover">
+          Start free
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10 relative">
+        <div class="baseline mb-12 reveal"><span>Contact</span></div>
+        <div class="grid lg:grid-cols-12 gap-10 items-end">
+          <div class="lg:col-span-8">
+            <h1 class="serif text-[64px] md:text-[96px] lg:text-[128px] leading-[0.92] tracking-tighter2 reveal">
+              Talk to a<br /><span class="italic-serif">human.</span>
+            </h1>
+            <p class="mt-8 max-w-xl text-[17px] text-[var(--text-muted)] leading-relaxed reveal reveal-d2">
+              No bots on this form. Replies usually within a couple of hours during business days, from someone on the team who actually builds the product.
+            </p>
+          </div>
+          <div class="lg:col-span-4 reveal reveal-d3">
+            <div class="card p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="relative flex h-1.5 w-1.5"><span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span></span>
+                <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider">Online now</div>
+              </div>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed">3 humans on the support team are around. Expected reply: under 2 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         CONTACT FORM + SIDEBAR
+         ============================================================================ -->
+    <section class="relative py-32 border-t border-[var(--border)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-7 reveal">
+            <div class="card p-10">
+              <div class="serif text-[36px] leading-none tracking-tighter mb-8">Send a message</div>
+              <form class="space-y-5" onsubmit="event.preventDefault(); var btn=this.querySelector('button[type=submit]'); btn.textContent='Sent ✓ — we\'ll be in touch'; btn.disabled = true; btn.classList.add('opacity-60');">
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest">Name</label>
+                    <input type="text" required class="mt-1 w-full bg-[var(--surface-2)] border border-[var(--border)] rounded-md px-4 py-3 text-[14px] focus:border-[var(--accent)] focus:outline-none transition-colors" placeholder="Your name" />
+                  </div>
+                  <div>
+                    <label class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest">Work email</label>
+                    <input type="email" required class="mt-1 w-full bg-[var(--surface-2)] border border-[var(--border)] rounded-md px-4 py-3 text-[14px] focus:border-[var(--accent)] focus:outline-none transition-colors" placeholder="you@company.com" />
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest">Company</label>
+                    <input type="text" class="mt-1 w-full bg-[var(--surface-2)] border border-[var(--border)] rounded-md px-4 py-3 text-[14px] focus:border-[var(--accent)] focus:outline-none transition-colors" placeholder="Acme Inc." />
+                  </div>
+                  <div>
+                    <label class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest">Team size</label>
+                    <select class="mt-1 w-full bg-[var(--surface-2)] border border-[var(--border)] rounded-md px-4 py-3 text-[14px] focus:border-[var(--accent)] focus:outline-none transition-colors">
+                      <option>Just me</option>
+                      <option>2–10</option>
+                      <option>11–50</option>
+                      <option>51–200</option>
+                      <option>200+</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest">What's on your mind?</label>
+                  <select class="mt-1 w-full bg-[var(--surface-2)] border border-[var(--border)] rounded-md px-4 py-3 text-[14px] focus:border-[var(--accent)] focus:outline-none transition-colors">
+                    <option>Trying it for our team</option>
+                    <option>Pricing &amp; billing</option>
+                    <option>Self-host &amp; security review</option>
+                    <option>Migration from another tool</option>
+                    <option>Press &amp; partnerships</option>
+                    <option>Something else</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest">Message</label>
+                  <textarea rows="6" class="mt-1 w-full bg-[var(--surface-2)] border border-[var(--border)] rounded-md px-4 py-3 text-[14px] focus:border-[var(--accent)] focus:outline-none transition-colors resize-none" placeholder="Tell us what you're trying to do…"></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full rounded-md px-5 py-4 text-[14px] font-medium" data-cursor="hover">Send message</button>
+              </form>
+            </div>
+          </div>
+
+          <aside class="lg:col-span-5 space-y-6 reveal reveal-d1">
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">Sales</div>
+              <div class="serif text-[24px] leading-tight mb-2">Talk to sales</div>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed mb-4">For teams of 50+, security reviews, or self-host conversations.</p>
+              <a href="mailto:sales@meridian.app" class="text-[13px] text-[var(--accent)] hover:underline" data-cursor="hover">sales@meridian.app →</a>
+            </div>
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">Support</div>
+              <div class="serif text-[24px] leading-tight mb-2">Get unstuck</div>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed mb-4">Already a customer? We answer support requests in under 2 hours.</p>
+              <a href="mailto:support@meridian.app" class="text-[13px] text-[var(--accent)] hover:underline" data-cursor="hover">support@meridian.app →</a>
+            </div>
+            <div class="card p-6">
+              <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">Press</div>
+              <div class="serif text-[24px] leading-tight mb-2">Press &amp; partnerships</div>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed mb-4">Story ideas, podcast invites, partnership inquiries.</p>
+              <a href="mailto:press@meridian.app" class="text-[13px] text-[var(--accent)] hover:underline" data-cursor="hover">press@meridian.app →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         OFFICES
+         ============================================================================ -->
+    <section class="relative py-32 border-t border-[var(--border)] bg-[var(--bg-2)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="baseline mb-12"><span>Where we are</span></div>
+        <h2 class="serif text-[48px] md:text-[72px] leading-[1] tracking-tighter2 mb-12 reveal">Two cities,<br /><span class="italic-serif">one workshop.</span></h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="card p-8 reveal">
+            <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">HQ</div>
+            <div class="serif text-[36px] leading-none mb-2">Berlin</div>
+            <div class="text-[13px] text-[var(--text-muted)] leading-relaxed">
+              Strausberger Platz 8<br />
+              10243 Berlin, Germany
+            </div>
+            <div class="mt-6 pt-6 border-t border-[var(--border)] mono text-[11px] text-[var(--text-subtle)]">
+              <div>Mon — Fri · 9:00 — 18:00 CET</div>
+              <div class="mt-1">+49 30 1234 5678</div>
+            </div>
+          </div>
+          <div class="card p-8 reveal reveal-d1">
+            <div class="mono text-[10px] text-[var(--accent)] uppercase tracking-widest mb-3">West Coast</div>
+            <div class="serif text-[36px] leading-none mb-2">San Francisco</div>
+            <div class="text-[13px] text-[var(--text-muted)] leading-relaxed">
+              340 Sansome Street<br />
+              San Francisco, CA 94104
+            </div>
+            <div class="mt-6 pt-6 border-t border-[var(--border)] mono text-[11px] text-[var(--text-subtle)]">
+              <div>Mon — Fri · 9:00 — 18:00 PT</div>
+              <div class="mt-1">+1 415 555 0142</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="relative py-32 border-t border-[var(--border)]">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10 text-center">
+        <h2 class="serif text-[48px] md:text-[72px] leading-tight tracking-tighter2 reveal">Or skip the form.</h2>
+        <p class="mt-4 text-[15px] text-[var(--text-muted)] reveal reveal-d1">Try Meridian for free, right now.</p>
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 reveal reveal-d2">
+          <a href="pricing.html" class="btn-primary inline-flex items-center gap-2 rounded-md px-7 py-4 text-[15px] font-medium" data-cursor="hover">Start free<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+          <a href="demo.html" class="btn-ghost inline-flex items-center gap-2 rounded-md px-7 py-4 text-[15px] font-medium" data-cursor="hover">Try the demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative border-t border-[var(--border)] pt-24 pb-12 overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4">
+          <a href="index.html" class="flex items-center gap-2.5 mb-4" data-cursor="hover">
+            <span class="h-7 w-7 rounded-full bg-gradient-to-br from-[var(--accent-bright)] to-[var(--accent)] grid place-items-center text-[#1a1408] serif italic text-lg leading-none pt-px">M</span>
+            <span class="font-medium tracking-tight text-[15px]">Meridian</span>
+          </a>
+          <p class="text-[13px] text-[var(--text-muted)] leading-relaxed max-w-xs">The operating system for focused teams.</p>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest mb-4">Product</div>
+          <ul class="space-y-2 text-[13px] text-[var(--text-muted)]">
+            <li><a href="product.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Overview</a></li>
+            <li><a href="features.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Features</a></li>
+            <li><a href="demo.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Live demo</a></li>
+            <li><a href="pricing.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="mono text-[10px] text-[var(--text-subtle)] uppercase tracking-widest mb-4">Company</div>
+          <ul class="space-y-2 text-[13px] text-[var(--text-muted)]">
+            <li><a href="contact.html" class="hover:text-[var(--text)] transition-colors" data-cursor="hover">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-16 pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] mono text-[var(--text-subtle)]">
+        <span>© <span id="year">2026</span> Meridian Labs</span>
+        <span>v2.4</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="overlay-root" class="overlay-root" aria-hidden="true">
+    <div class="overlay-backdrop" data-close></div>
+    <aside class="overlay-panel" data-overlay-id="palette" data-overlay-type="spotlight" role="dialog" aria-modal="true">
+      <div class="px-5 pt-5 pb-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-3">
+          <svg class="h-5 w-5 text-[var(--text-subtle)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.65 5.65a7.5 7.5 0 0011 11z"/></svg>
+          <input id="palette-input" type="text" placeholder="Search anything · jump to anywhere…" class="flex-1 bg-transparent text-[16px] text-[var(--text)] outline-none placeholder:text-[var(--text-subtle)]" />
+          <kbd class="mono text-[10px] px-2 py-1 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-subtle)]">esc</kbd>
+        </div>
+      </div>
+      <div class="max-h-[420px] overflow-y-auto p-2" id="palette-results">
+        <div class="px-3 pt-3 pb-1 mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider">Pages</div>
+        <a href="index.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Home"><span>⌂</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Home</div></div></a>
+        <a href="product.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Product"><span>📐</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Product</div></div></a>
+        <a href="features.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Features"><span>✦</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Features</div></div></a>
+        <a href="demo.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Demo"><span>▶</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Demo</div></div></a>
+        <a href="pricing.html" class="palette-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer" data-name="Pricing"><span>$</span><div class="flex-1"><div class="text-[14px] text-[var(--text)]">Pricing</div></div></a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/shared.js"></script>
+</body>
+</html>
